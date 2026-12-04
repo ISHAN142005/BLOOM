@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BLOOM.exe — Procedural Botanical Visualization</title>
+  </head>
+  <body>
+    <main class="app-shell">
+      <!-- LEFT HALF: LIVE DARK CODE EDITOR & TERMINAL -->
+      <section class="editor-pane" aria-label="Source Code Editor">
+        <header class="editor-header">
+          <div class="window-brand">
+            <div class="traffic-lights" aria-hidden="true">
+              <span class="tl tl-red"></span>
+              <span class="tl tl-yellow"></span>
+              <span class="tl tl-green"></span>
+            </div>
+            <span class="app-title">BLOOM<span class="exe-ext">.exe</span></span>
+          </div>
+
+          <div id="status-pill" class="status-pill" aria-live="polite">
+            <span class="status-dot"></span>
+            <span id="status-text">RENDERING</span>
+          </div>
+        </header>
+
+        <nav id="editor-tabs" class="editor-tabs" aria-label="Source Files"></nav>
+
+        <div id="code-viewport" class="code-viewport" tabindex="0"></div>
+
+        <footer class="terminal-panel" aria-label="Execution Terminal">
+          <div class="terminal-header">
+            <span>TERMINAL</span>
+            <div class="terminal-metrics">
+              <span id="editor-line-info">scene.js Ln 1</span>
+              <span id="fps-counter">60 FPS</span>
+            </div>
+          </div>
+          <div id="terminal-body" class="terminal-body"></div>
+        </footer>
+      </section>
+
+      <!-- RIGHT HALF: PROCEDURAL 3D PINK LILY STAGE -->
+      <section class="visual-pane" aria-label="Procedural Flower Visualization">
+        <div id="canvas-host" class="canvas-host"></div>
+        <div class="visual-vignette" aria-hidden="true"></div>
+
+        <div class="controls-bar" role="toolbar" aria-label="Animation Controls">
+          <button id="btn-replay" class="ctrl-btn" type="button" title="Restart Bloom (R)">REPLAY BLOOM</button>
+          <button id="btn-pause" class="ctrl-btn" type="button" title="Pause / Resume (Space)">PAUSE</button>
+          <button id="btn-quality" class="ctrl-btn" type="button" title="Cycle Quality Preset">QUALITY: HIGH</button>
+          <button id="btn-fullscreen" class="ctrl-btn" type="button" title="Toggle Fullscreen (F)">FULLSCREEN</button>
+        </div>
+
+        <div id="hero-caption" class="hero-caption">
+          <p class="caption-line-1">Who needs flowers?</p>
+          <p class="caption-line-2">If u can code them!</p>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
