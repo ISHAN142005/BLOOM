@@ -1,33 +1,80 @@
-# BLOOM.exe — A Flower Created Entirely Through Code
+# BLOOM.exe — A Flower Created Entirely Through Code 🌸
 
-> **"Who needs flowers? If u can code them!"**
+> **"Who needs flowers? If u can code them!"**  
+> *Created by **Ishan***
 
-`BLOOM.exe` is a real-time generative botanical installation built with **Three.js**, **WebGL2**, and **custom GLSL shaders**. Every petal, vein, crimson speckle, silky marginal fibre, golden anther, leaf, unopened bud, and floating pollen particle is synthesized mathematically on the GPU — with **zero images, zero external CDNs, and zero runtime network requests**.
+![BLOOM.exe Preview](./assets/preview.png)
 
-Designed as a cinematic **50/50 split-screen** showcase ready to record on a laptop for an Instagram coding reel:
+**BLOOM.exe** is a real-time generative 3D botanical visualization built with **Three.js**, **WebGL2**, and **custom GLSL shaders**. Every petal curve, velvet highlight, dark crimson speckle, silky marginal fibre, golden pollen anther, emerald leaf, unopened bud, and floating pollen mote is generated purely through math and code — **zero images, zero videos, and zero external CDNs**.
 
-- **Left Half — Live Code Editor & Terminal:** Displays the actual running source modules (`scene.js`, `leaves.js`, `petals.js`, `petal.frag`, `flower.js`) with syntax highlighting, line numbers, active-line tracking synchronized to each blooming phase, `RENDERING` → `LIVE` status badge, and an integrated execution terminal.
-- **Right Half — Procedural Pink Stargazer Lily:** A 3D six-petal velvet lily blooming smoothly from a growing stem over ~8.8 seconds and swaying continuously in a gentle breeze against pure black.
+- **Left Half:** A live dark-themed code editor displaying the genuine source files of this project (`scene.js`, `leaves.js`, `petals.js`, `petal.frag`, `flower.js`) with syntax highlighting, active-line tracking synced to the bloom phases, and an integrated execution terminal.
+- **Right Half:** A procedural 3D pink Stargazer lily blooming smoothly over ~8.8 seconds and swaying continuously in a gentle breeze against pure black.
+
+🌐 **Live Demo (GitHub Pages):** https://ishan142005.github.io/BLOOM/
 
 ---
 
-## Quick Start
+## How to Run on Your PC / Laptop
 
-### Prerequisites
-- [Node.js](https://nodejs.org/) v18+
+### Requirements
+- **[Node.js](https://nodejs.org/)** (v18 or newer — download the **LTS** version if you don't have it installed)
+- Any modern browser with WebGL2 support (Chrome, Edge, Firefox, Safari)
 
-### Install & Launch
+### Option 1: Using Git (Recommended)
+
+Open Terminal / Command Prompt / PowerShell and run:
 
 ```bash
+# 1. Clone the repository
+git clone https://github.com/ISHAN142005/BLOOM.git
+
+# 2. Go into the project folder
+cd BLOOM
+
+# 3. Install dependencies
 npm install
+
+# 4. Launch BLOOM.exe (opens automatically in your browser)
 npm run dev
 ```
 
-*(On Windows PowerShell with restricted script execution policy, run `npm.cmd install` and `npm.cmd run dev`.)*
+### Option 2: Without Git (Download ZIP)
 
-Then open the local URL printed by Vite (default: `http://127.0.0.1:5173/`).
+1. Click the green **`<> Code`** button at the top of this page and choose **Download ZIP**.
+2. Extract the ZIP folder anywhere on your PC/laptop.
+3. Open a terminal inside the extracted `BLOOM-main` folder.
+4. Run:
+   ```bash
+   npm install
+   npm run dev
+   ```
+5. Open the local link printed in the terminal (usually `http://127.0.0.1:5173/`).
 
-### Production Build & Preview
+> **Windows PowerShell Tip:** If PowerShell says `running scripts is disabled on this system` when running `npm`, use `npm.cmd` instead:
+> ```powershell
+> npm.cmd install
+> npm.cmd run dev
+> ```
+
+---
+
+## Controls & Keyboard Shortcuts
+
+Subtle controls sit in the top-right corner of the flower pane (hover to brighten):
+
+| Button | Shortcut | Action |
+| --- | --- | --- |
+| **REPLAY BLOOM** | `R` | Restarts the 4-phase (~8.8s) blooming sequence and terminal logs |
+| **PAUSE / RESUME** | `Space` | Pauses or resumes the animation |
+| **QUALITY** | — | Cycles `LOW` / `HIGH` / `ULTRA` (adjusts mesh detail, velvet fibre count, DPR, and bloom) |
+| **FULLSCREEN** | `F` | Switches to fullscreen mode |
+
+- **Mouse Parallax:** Gently move your cursor across the right half to inspect the flower's 3D depth.
+- **Inspect Code:** Click any file tab (`scene.js`, `leaves.js`, `petals.js`, `petal.frag`, `flower.js`) in the left editor to read the real source code.
+
+---
+
+## Build for Production
 
 ```bash
 npm run build
@@ -36,49 +83,49 @@ npm run preview
 
 ---
 
-## Controls & Shortcuts
-
-Unobtrusive controls sit in the top-right corner of the visualization pane (hover to brighten):
-
-| Control | Shortcut | Action |
-| --- | --- | --- |
-| **REPLAY BLOOM** | `R` | Restarts the 4-phase (~8.8s) blooming sequence and terminal logs |
-| **PAUSE / RESUME** | `Space` | Pauses or resumes the animation |
-| **QUALITY** | — | Cycles `LOW` / `HIGH` / `ULTRA` (adjusts mesh density, velvet fibre count, DPR, and bloom) |
-| **FULLSCREEN** | `F` | Toggles fullscreen mode for clean screen recording |
-
-Move your pointer gently across the right pane for subtle 3D parallax inspection, or click any file tab in the left editor to browse the real source modules.
-
----
-
-## Project Architecture
+## Project Structure
 
 ```text
-├── index.html                   # 50/50 split-screen layout & editorial typography
-├── package.json                 # Local Three.js + Vite dependencies only
-├── vite.config.js               # Local dev server & zero-external-dependency build config
+BLOOM/
+├── index.html                   # 50/50 split-screen layout & typography
+├── package.json                 # Three.js + Vite dependencies
+├── vite.config.js               # Vite local dev & GitHub Pages build config
+├── assets/
+│   └── preview.png              # Preview screenshot
+├── .github/workflows/
+│   └── deploy.yml               # Automatic GitHub Pages deployment
 └── src/
     ├── main.js                  # Entry point, controls, keyboard shortcuts, FPS loop
-    ├── style.css                # Dark botanical IDE & cinematic stage styling
-    ├── scene.js                 # WebGLRenderer, studio light rig, UnrealBloomPass, parallax
-    ├── animation.js             # 4-phase (~8.8s) bloom timeline & continuous idle loop
-    ├── flower.js                # Floral assembly: pistil, stigma, 6 stamens, pollen anthers
-    ├── petals.js                # 6 alternating tepals + thousands of batched marginal fibres
+    ├── style.css                # Dark botanical IDE & stage styling
+    ├── scene.js                 # WebGLRenderer, studio lighting, UnrealBloomPass, parallax
+    ├── animation.js             # 4-phase (~8.8s) bloom choreography & idle loop
+    ├── flower.js                # Floral center: pistil, tri-lobed stigma, 6 stamens & anthers
+    ├── petals.js                # 6 alternating tepals + 5,520+ batched marginal velvet fibres
     ├── leaves.js                # Growing S-curved stem, spiral lanceolate leaves, 2 lily buds
-    ├── particles.js             # GPU floating golden pollen & rose-pearl micro-sparkles
-    ├── editor.js                # Live syntax highlighter, ?raw source loader & terminal logs
+    ├── particles.js             # Floating golden pollen & luminous rose-pearl sparkles
+    ├── editor.js                # Live JS/GLSL syntax highlighter & synchronized terminal
     └── shaders/
         ├── petalCommon.glsl     # Shared arc-length-preserving petal curvature & wind math
         ├── petal.vert           # Procedural 3D tepal displacement + finite-difference normals
         ├── petal.frag           # Linear-space velvet, crimson papillae, veins, sheen & SSS
-        ├── fibre.vert           # GPU-locked marginal hair fibres moving in lockstep with petals
-        └── fibre.frag           # Luminous gossamer pink-to-blush fibre shading
+        ├── fibre.vert           # GPU-locked marginal hair fibres moving with each petal
+        └── fibre.frag           # Gossamer pink-to-blush fibre shading
 ```
 
 ---
 
-## Recording Tips for Reels
+## Tech Stack
 
-1. Press **`F`** to enter fullscreen on your laptop display.
-2. Select **`QUALITY: HIGH`** or **`QUALITY: ULTRA`** depending on your GPU.
-3. Start your screen recorder and press **`R`** to capture the full 4-phase bloom from dark initialization through stem growth, unfolding petals, golden stamens, floating pollen, and typography reveal.
+- **Three.js** & **WebGL2**
+- **Custom GLSL Shaders** (procedural displacement, finite-difference normals, velvet grazing sheen, subsurface scattering, procedural Stargazer crimson speckles, GPU particle bokeh)
+- **Vite** (fast local dev & zero-CDN production bundling)
+- **Vanilla HTML5 / CSS3 / JavaScript**
+
+---
+
+## License
+
+This project is open-source under the [MIT License](./LICENSE).  
+If you enjoyed this project from the reel, consider dropping a ⭐ on the repository!
+
+— **Coded by ISHAN**

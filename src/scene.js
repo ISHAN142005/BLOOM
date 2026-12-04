@@ -53,13 +53,13 @@ export function createBloomScene(container, initialQuality = 'HIGH') {
   function computeCameraZ(w, h) {
     const aspect = w / Math.max(h, 1);
     // Ensures all 6 petals fit inside the right half with generous black margins at any screen ratio
-    return Math.max(9.2, 6.85 / Math.max(aspect, 0.44));
+    return Math.max(10.5, 7.15 / Math.max(aspect, 0.44));
   }
 
   // Camera framed so the hero pink lily sits cleanly below the top toolbar and above the bottom text
   const camera = new THREE.PerspectiveCamera(36, width / height, 0.1, 60);
-  const baseCamPos = new THREE.Vector3(0.04, -0.35, computeCameraZ(width, height));
-  const baseLookAt = new THREE.Vector3(-0.04, -0.78, 0.0);
+  const baseCamPos = new THREE.Vector3(0.04, -0.22, computeCameraZ(width, height));
+  const baseLookAt = new THREE.Vector3(-0.04, -0.52, 0.0);
   camera.position.copy(baseCamPos);
   camera.lookAt(baseLookAt);
 

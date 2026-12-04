@@ -3,6 +3,12 @@
   "version": "1.0.0",
   "private": true,
   "description": "BLOOM.exe — A procedural pink Stargazer lily created entirely through code, WebGL, Three.js, and custom GLSL shaders.",
+  "author": "Ishan",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ISHAN142005/BLOOM.git"
+  },
   "type": "module",
   "scripts": {
     "dev": "vite",
